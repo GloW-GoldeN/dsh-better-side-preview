@@ -1,0 +1,19 @@
+{
+  "name": "dsh-turn-questions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "把对话轮次导轨的悬停卡片换成 KimiCode 式的问题清单，并在 DSH 升级后自动重新打补丁。",
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "patch.py",
+    "cordis.patch.yml",
+    "docs"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" }
+  }
+}

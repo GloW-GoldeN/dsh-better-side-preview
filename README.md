@@ -1,0 +1,99 @@
+# dsh-better-side-preview
+
+**比官方更适合超长对话寻找历史记录。**
+
+DSH（DeepSeek Harness）对话右侧有一列轮次刻度，鼠标悬停只会弹一张卡片：**一轮的问题 + 三行模型回复**。几百轮之后想往上翻某一句自己说过的话，基本只能靠滚轮一路刷。
+
+这个补丁把它换成 KimiCode 那种**整段提问清单**：一列、十条、只显示你自己问的问题，滚轮在面板里往上翻，点一行直接跳过去。
+
+![效果](docs/preview.png)
+
+> 上面这张是 769 轮的会话实测：一屏十条，只显示提问，右边刻度梯跟着联动。
+
+## 它做了什么
+
+| | 官方 | 这个补丁 |
+|---|---|---|
+| 显示量 | 一次只显示一个轮次 | 一屏 **10 条**，更早的滚轮往上翻 |
+| 内容 | 1 行问题 + 3 行模型回复 | **只显示用户提问**，每条一行（悬停看全文） |
+| 尺寸 | 300 × 100px 卡片 | **460 × 400px** 面板 |
+| 字号 | 13px | **15px / 22px**，行高固定 36px |
+| 当前轮 | 无标记 | 左侧主题色竖条 + 高亮底 |
+| 超长会话 | 769 根刻度挤在 420px 里，翻起来没参照 | 列表与刻度梯**按比例联动**，滑块位置一致；769 轮不卡 |
+| 触发 | 28px 隐形条，偏 5px 就没反应 | **44px** 落地条，面板贴住导轨，横移不过界 |
+
+## 安装
+
+### 方式 A：把链接丢给 AI（推荐）
+
+把下面这段原样发给任何一个能执行命令的 AI（DSH、Claude Code、Codex 都行）：
+
+```text
+帮我装这个 DSH 插件：https://github.com/GPIO-PullUpTo-THEBEST/dsh-better-side-preview
+按仓库里的 INSTALL.md 做，装完把 --check 的结果发我。
+```
+
+AI 会按 `INSTALL.md` 走完：定位安装目录 → 打补丁 → 挂进 profile → 报告结果。
+
+### 方式 B：手动三步
+
+```powershell
+git clone https://github.com/GPIO-PullUpTo-THEBEST/dsh-better-side-preview
+cd dsh-better-side-preview
+
+# 1. 打补丁（--check 先看状态，--restore 可还原）
+python patch.py
+
+# 2. 把 plugin/ 挂进 DSH profile（见 INSTALL.md 第 3 步，三条命令）
+# 3. 重启 DSH
+```
+
+打完不用重启就生效（客户端热重载）；挂插件那步需要重启一次。
+
+### 方式 C：只要补丁，不要自动维护
+
+只跑 `python patch.py` 就行。**代价**：DSH 每次升级会覆盖 `resources/app`，补丁随之消失，升级后要手动再跑一次。
+
+## 为什么必须打补丁，不能做成普通插件
+
+三条硬限制（都在源码里确认过）：
+
+1. 面板要的是每一轮的问题文本和跳转锚点，它们在 `TurnNavigator` 组件内部的 props 里（来自 `turnOutline` 投影），客户端插件通过 slot 拿不到；
+2. 跳转到指定轮次没有公开 API，`openTurn` 只是只读的当前轮号；
+3. 官方那张悬停卡片没法被替换或覆盖，只能隐藏，而隐藏要依赖 hash 类名，每次构建都变。
+
+所以改的是客户端 bundle 本身。为了让它扛住升级，仓库里的 `plugin/` 是一个 **host 侧自愈插件**：DSH 每次启动检查一次，官方原版就重新打，已经是补丁就跳过，官方改了那段代码就只记一条 warning 并跳过（绝不写半截补丁、绝不让 DSH 起不来）。
+
+## 踩过的三个坑（改配置的人会用到）
+
+1. **flex 会把行压扁**：行列表是 `flex-direction: column`，769 行时按钮默认 `flex-shrink:1`，被压成 14px 高、文字糊成一团——看起来就像"改了没生效"。行必须 `flex:0 0 auto` + 固定行高。
+2. **bundle 自带的 CSS 模块只在页面加载时注入一次**，改那段样式字符串，热重载后不会更新。所以面板样式由脚本自己插一个带版本号的 `<style data-dsh-turn-questions="…">`，**改样式必须同时把 `patch.py` 里的 `STYLE_VERSION` 加一**。
+3. **两个滚动容器**：列表（39px/行）和刻度梯（10px/根）各自滚各自的，一个滑一格另一个跳十格。现在列表滚动时按比例把刻度梯带走。
+
+## 改尺寸 / 条数
+
+都在 `patch.py` 顶部的 `TQ_RULES` 里：
+
+| 想要 | 改哪里 |
+|---|---|
+| 9 条 / 11 条 | `max-height:…400px` → `368px` / `433px` |
+| 更宽 | `width:min(460px,…)` |
+| 字号 | `font:15px/22px`（行高同步改 `height:36px`） |
+
+改完**加一版 `STYLE_VERSION`**，然后 `python patch.py --restore` 再 `python patch.py`。
+
+## 卸载
+
+```powershell
+python patch.py --restore          # 还原本体
+# 再从 profile 的 dsh.profile.bundles 里删掉 dsh-turn-questions，重启
+```
+
+## 兼容性
+
+- 开发环境：DSH Desktop `0.2.2-rc.5`（免打包发行版，客户端插件即 `lib/client.js`）
+- 补丁按特征串匹配，官方代码一变就报 `expected 1 occurrence, found N` 并停下——不猜、不写坏文件
+
+## License
+
+MIT
