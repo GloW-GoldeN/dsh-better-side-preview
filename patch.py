@@ -35,7 +35,7 @@ PKG = Path("node_modules/@deepseek-ai/dsh-client-ui-chat/lib/client.js")
 BACKUP_SUFFIX = ".turn-questions.bak"
 
 MARKER = "dsh-turn-questions"
-STYLE_VERSION = "dsh-turn-questions-10"
+STYLE_VERSION = "dsh-turn-questions-13"
 
 # ---------------------------------------------------------------- JS: state
 OLD_STATE = (
@@ -76,8 +76,12 @@ TQ_RULES = (
     "@container (min-width:300px){.SNx2jG_frame{display:block}}"
     ".SNx2jG_questions{position:absolute;top:50%;right:100%;display:none;box-sizing:border-box;"
     "flex-direction:column;width:min(460px,100cqw - 64px);"
-    "max-height:min(calc(var(--turn-rail-band) - 96px),400px);padding:5px;border:0;"
-    "border-radius:12px;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-overlay);"
+    "max-height:min(calc(var(--turn-rail-band) - 96px),400px);padding:5px;"
+    "border:1px solid color-mix(in srgb,var(--dsw-alias-border-l2) 70%,transparent);"
+    "border-radius:14px;color:var(--dsw-alias-label-primary);"
+    "background:color-mix(in srgb,var(--dsw-specific-menu,#303136a3) 62%,transparent);"
+    "backdrop-filter:var(--dsw-menu-backdrop-filter,blur(20px) saturate(140%));"
+    "-webkit-backdrop-filter:var(--dsw-menu-backdrop-filter,blur(20px) saturate(140%));"
     "box-shadow:var(--dsw-elevation-prominent);pointer-events:auto;transform:translateY(-50%)}"
     ".SNx2jG_frame:hover .SNx2jG_questions,.SNx2jG_frame:focus-within .SNx2jG_questions""{display:flex !important}"
     ".SNx2jG_questionsList{display:flex !important;min-height:0;flex-direction:column;gap:3px !important;"

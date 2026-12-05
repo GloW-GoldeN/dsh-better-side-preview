@@ -54,6 +54,12 @@ python patch.py
 
 只跑 `python patch.py` 就行。**代价**：DSH 每次升级会覆盖 `resources/app`，补丁随之消失，升级后要手动再跑一次。
 
+## 面板材质
+
+半透明玻璃底（主题菜单色 62% 不透明）+ 1px 描边 + 浮起阴影，颜色全部跟随主题 token。声明了 `backdrop-filter`，在支持合成的环境里是真·磨砂；在软件合成的窗口里 Chromium 会忽略它，那时看到的是"有色玻璃"。
+
+想改透明度：`patch.py` 里 `background:color-mix(… 62%,transparent)` 的那个百分比。
+
 ## 为什么必须打补丁，不能做成普通插件
 
 三条硬限制（都在源码里确认过）：
