@@ -62,7 +62,7 @@ python patch.py
 
 实测（同一位置，面板开/关两张截图的局部高频能量）：`7.26 → 0.05`，细节被抹掉 99%，即 blur 生效。
 
-材质：主题菜单色 55% 不透明 + `backdrop-filter: var(--dsw-menu-backdrop-filter)`（40px / 150% 饱和）+ 1px 描边 + 浮起阴影，颜色全部跟随主题 token。想改透明度就改 `patch.py` 里 `color-mix(… 55%,transparent)` 的百分比。
+材质：主题菜单色 46%（实际不透明度约 40%） + `backdrop-filter: var(--dsw-menu-backdrop-filter)`（40px / 150% 饱和）+ 1px 描边 + 浮起阴影，颜色全部跟随主题 token。想改透明度就改 `patch.py` 里 `color-mix(… 46%,transparent)` 的百分比。
 
 ## 为什么必须打补丁，不能做成普通插件
 

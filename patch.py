@@ -35,7 +35,7 @@ PKG = Path("node_modules/@deepseek-ai/dsh-client-ui-chat/lib/client.js")
 BACKUP_SUFFIX = ".turn-questions.bak"
 
 MARKER = "dsh-turn-questions"
-STYLE_VERSION = "dsh-turn-questions-15"
+STYLE_VERSION = "dsh-turn-questions-17"
 
 # ---------------------------------------------------------------- JS: state
 OLD_STATE = (
@@ -89,10 +89,11 @@ TQ_RULES = (
     "width:min(460px,calc(100vw - 120px));max-height:min(calc(100vh - 180px),400px);padding:5px;"
     "border:1px solid color-mix(in srgb,var(--dsw-alias-border-l2) 70%,transparent);"
     "border-radius:14px;color:var(--dsw-alias-label-primary);"
-    "background:color-mix(in srgb,var(--dsw-specific-menu,#303136a3) 55%,transparent);"
-    "backdrop-filter:var(--dsw-menu-backdrop-filter,blur(20px) saturate(140%));"
-    "-webkit-backdrop-filter:var(--dsw-menu-backdrop-filter,blur(20px) saturate(140%));"
-    "box-shadow:var(--dsw-elevation-prominent);transform:translateY(-50%);"
+    "background:color-mix(in srgb,var(--dsw-specific-menu,#303136a3) 46%,transparent);"
+    "backdrop-filter:blur(28px) saturate(150%) brightness(1.08);"
+    "-webkit-backdrop-filter:blur(28px) saturate(150%) brightness(1.08);"
+    "box-shadow:var(--dsw-elevation-prominent),inset 0 1px 0 color-mix(in srgb,#fff 12%,transparent);"
+    "transform:translateY(-50%);"
     "animation:.12s ease-out SNx2jG_dsh-turn-questions-enter}"
     ".SNx2jG_questionsList{display:flex !important;min-height:0;flex-direction:column;gap:3px !important;"
     "overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}"
