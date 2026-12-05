@@ -35,7 +35,7 @@ PKG = Path("node_modules/@deepseek-ai/dsh-client-ui-chat/lib/client.js")
 BACKUP_SUFFIX = ".turn-questions.bak"
 
 MARKER = "dsh-turn-questions"
-STYLE_VERSION = "dsh-turn-questions-36"
+STYLE_VERSION = "dsh-turn-questions-37"
 
 # ---------------------------------------------------------------- JS: state
 OLD_STATE = (
@@ -70,7 +70,8 @@ const aim=e=>{const c=cursorRef.current;const g=glowRef.current;const box=lightb
 const inPanel=e=>{const panel=panelRef.current;return panel!==null&&e!=null&&panel.contains(e)};
 const placePanel=()=>{const frame=frameRef.current;const panel=panelRef.current;if(frame===null||panel===null)return;const rect=frame.getBoundingClientRect();panel.style.top=(rect.top+rect.height/2)+`px`;panel.style.right=Math.max(12,window.innerWidth-rect.left)+`px`;const box=lightboxRef.current;if(box!==null){const pr=panel.getBoundingClientRect();box.style.left=pr.left+`px`;box.style.top=pr.top+`px`;box.style.width=pr.width+`px`;box.style.height=pr.height+`px`}};
 (0,react.useLayoutEffect)(()=>{if(!questionsOpen)return;placePanel();const onMove=()=>placePanel();document.addEventListener(`scroll`,onMove,true);window.addEventListener(`resize`,onMove);const tick=setInterval(placePanel,300);return()=>{document.removeEventListener(`scroll`,onMove,true);window.removeEventListener(`resize`,onMove);clearInterval(tick)}},[questionsOpen]);
-const shownItems=(0,react.useMemo)(()=>{const q=query.trim().toLowerCase();return q===``?items:items.filter(item=>String(item.prompt||``).toLowerCase().includes(q))},[items,query]);
+const asked=(0,react.useMemo)(()=>items.filter(item=>String(item.prompt||``).trim()!==``),[items]);
+const shownItems=(0,react.useMemo)(()=>{const q=query.trim().toLowerCase();return q===``?asked:asked.filter(item=>String(item.prompt||``).toLowerCase().includes(q))},[asked,query]);
 const questionRows=(0,react.useMemo)(()=>shownItems.map(item=>{const active=item.turn===activeTurn;const classes=[TurnNavigator_module_css_default.question];if(active)classes.push(TurnNavigator_module_css_default.questionActive);return(0,react_jsx_runtime.jsx)(`button`,{type:`button`,className:classes.join(` `),"data-turn":item.turn,"aria-current":active?`true`:void 0,onPointerEnter:()=>{cancelClose();setPreviewTurn(item.turn)},onClick:()=>{onNavigate(item);cancelClose();setQuestionsOpen(false);setPreviewTurn(null)},children:(0,react_jsx_runtime.jsx)(`span`,{className:TurnNavigator_module_css_default.questionText,children:item.prompt||t(`chat.turnNavigation.turn`,{turn:item.turn})})},item.turn)}),[shownItems,activeTurn,t]);
 if(items.length<2)return null;
 const fadeClasses=[TurnNavigator_module_css_default.scroller];
