@@ -35,7 +35,7 @@ PKG = Path("node_modules/@deepseek-ai/dsh-client-ui-chat/lib/client.js")
 BACKUP_SUFFIX = ".turn-questions.bak"
 
 MARKER = "dsh-turn-questions"
-STYLE_VERSION = "dsh-turn-questions-37"
+STYLE_VERSION = "dsh-turn-questions-38"
 
 # ---------------------------------------------------------------- JS: state
 OLD_STATE = (
@@ -68,8 +68,11 @@ const cancelClose=()=>{if(closeTimerRef.current!==null){clearTimeout(closeTimerR
 const scheduleClose=()=>{cancelClose();const panel=panelRef.current;if(panel!==null&&panel.contains(document.activeElement))return;if(query!==``)return;closeTimerRef.current=setTimeout(()=>{closeTimerRef.current=null;setQuestionsOpen(false);setPreviewTurn(null)},240)};
 const aim=e=>{const c=cursorRef.current;const g=glowRef.current;const box=lightboxRef.current;const x=e.clientX+`px`;const y=e.clientY+`px`;if(c!==null){c.style.left=x;c.style.top=y;c.style.opacity=`1`}if(g!==null&&box!==null){box.style.setProperty(`--tq-gx`,(e.clientX-box.getBoundingClientRect().left)+`px`);box.style.setProperty(`--tq-gy`,(e.clientY-box.getBoundingClientRect().top)+`px`);g.style.opacity=`1`}};
 const inPanel=e=>{const panel=panelRef.current;return panel!==null&&e!=null&&panel.contains(e)};
-const placePanel=()=>{const frame=frameRef.current;const panel=panelRef.current;if(frame===null||panel===null)return;const rect=frame.getBoundingClientRect();panel.style.top=(rect.top+rect.height/2)+`px`;panel.style.right=Math.max(12,window.innerWidth-rect.left)+`px`;const box=lightboxRef.current;if(box!==null){const pr=panel.getBoundingClientRect();box.style.left=pr.left+`px`;box.style.top=pr.top+`px`;box.style.width=pr.width+`px`;box.style.height=pr.height+`px`}};
-(0,react.useLayoutEffect)(()=>{if(!questionsOpen)return;placePanel();const onMove=()=>placePanel();document.addEventListener(`scroll`,onMove,true);window.addEventListener(`resize`,onMove);const tick=setInterval(placePanel,300);return()=>{document.removeEventListener(`scroll`,onMove,true);window.removeEventListener(`resize`,onMove);clearInterval(tick)}},[questionsOpen]);
+const tqSize={w:460,h:435};let tqRaf=0;
+const placePanelNow=()=>{const frame=frameRef.current;const panel=panelRef.current;if(frame===null||panel===null)return;const rect=frame.getBoundingClientRect();const cy=rect.top+rect.height/2;const right=Math.max(12,window.innerWidth-rect.left);panel.style.top=cy+`px`;panel.style.right=right+`px`;const box=lightboxRef.current;if(box!==null){const w=tqSize.w;const h=tqSize.h;box.style.left=(window.innerWidth-right-w)+`px`;box.style.top=(cy-h/2)+`px`;box.style.width=w+`px`;box.style.height=h+`px`}};
+const placePanel=()=>{if(tqRaf!==0)return;tqRaf=requestAnimationFrame(()=>{tqRaf=0;placePanelNow()})};
+const measurePanel=()=>{const p=panelRef.current;if(p!==null){tqSize.w=p.offsetWidth;tqSize.h=p.offsetHeight}};
+(0,react.useLayoutEffect)(()=>{if(!questionsOpen)return;placePanelNow();requestAnimationFrame(()=>{measurePanel();placePanelNow()});const onMove=()=>placePanel();document.addEventListener(`scroll`,onMove,true);window.addEventListener(`resize`,onMove);const tick=setInterval(placePanel,300);return()=>{document.removeEventListener(`scroll`,onMove,true);window.removeEventListener(`resize`,onMove);clearInterval(tick)}},[questionsOpen]);
 const asked=(0,react.useMemo)(()=>items.filter(item=>String(item.prompt||``).trim()!==``),[items]);
 const shownItems=(0,react.useMemo)(()=>{const q=query.trim().toLowerCase();return q===``?asked:asked.filter(item=>String(item.prompt||``).toLowerCase().includes(q))},[asked,query]);
 const questionRows=(0,react.useMemo)(()=>shownItems.map(item=>{const active=item.turn===activeTurn;const classes=[TurnNavigator_module_css_default.question];if(active)classes.push(TurnNavigator_module_css_default.questionActive);return(0,react_jsx_runtime.jsx)(`button`,{type:`button`,className:classes.join(` `),"data-turn":item.turn,"aria-current":active?`true`:void 0,onPointerEnter:()=>{cancelClose();setPreviewTurn(item.turn)},onClick:()=>{onNavigate(item);cancelClose();setQuestionsOpen(false);setPreviewTurn(null)},children:(0,react_jsx_runtime.jsx)(`span`,{className:TurnNavigator_module_css_default.questionText,children:item.prompt||t(`chat.turnNavigation.turn`,{turn:item.turn})})},item.turn)}),[shownItems,activeTurn,t]);
