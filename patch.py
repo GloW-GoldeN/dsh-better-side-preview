@@ -35,7 +35,7 @@ PKG = Path("node_modules/@deepseek-ai/dsh-client-ui-chat/lib/client.js")
 BACKUP_SUFFIX = ".turn-questions.bak"
 
 MARKER = "dsh-turn-questions"
-STYLE_VERSION = "dsh-turn-questions-22"
+STYLE_VERSION = "dsh-turn-questions-25"
 
 # ---------------------------------------------------------------- JS: state
 OLD_STATE = (
@@ -47,7 +47,7 @@ NEW_STATE = (
     "const[previewTurn,setPreviewTurn]=(0,react.useState)(null);"
     "const[questionsOpen,setQuestionsOpen]=(0,react.useState)(false);"
     "const questionsRef=(0,react.useRef)(null);"
-    "const panelRef=(0,react.useRef)(null);const cursorRef=(0,react.useRef)(null);const glowRef=(0,react.useRef)(null);"
+    "const panelRef=(0,react.useRef)(null);const cursorRef=(0,react.useRef)(null);const glowRef=(0,react.useRef)(null);const lightboxRef=(0,react.useRef)(null);"
     "const frameRef=(0,react.useRef)(null);"
     "const closeTimerRef=(0,react.useRef)(null);"
     "const[focusedTurn,setFocusedTurn]=(0,react.useState)(null);"
@@ -65,15 +65,16 @@ NEW_TAIL = r"""(0,react.useEffect)(()=>{if(!questionsOpen||previewTurn===null)re
 (0,react.useEffect)(()=>()=>{if(closeTimerRef.current!==null)clearTimeout(closeTimerRef.current)},[]);
 const cancelClose=()=>{if(closeTimerRef.current!==null){clearTimeout(closeTimerRef.current);closeTimerRef.current=null}};
 const scheduleClose=()=>{cancelClose();closeTimerRef.current=setTimeout(()=>{closeTimerRef.current=null;setQuestionsOpen(false);setPreviewTurn(null)},240)};
+const aim=e=>{const c=cursorRef.current;const g=glowRef.current;const box=lightboxRef.current;const x=e.clientX+`px`;const y=e.clientY+`px`;if(c!==null){c.style.left=x;c.style.top=y;c.style.opacity=`1`}if(g!==null&&box!==null){const r=box.getBoundingClientRect();g.style.left=(e.clientX-r.left)+`px`;g.style.top=(e.clientY-r.top)+`px`;g.style.opacity=`1`}};
 const inPanel=e=>{const panel=panelRef.current;return panel!==null&&e!=null&&panel.contains(e)};
-const placePanel=()=>{const frame=frameRef.current;const panel=panelRef.current;if(frame===null||panel===null)return;const rect=frame.getBoundingClientRect();panel.style.top=(rect.top+rect.height/2)+`px`;panel.style.right=Math.max(12,window.innerWidth-rect.left)+`px`};
+const placePanel=()=>{const frame=frameRef.current;const panel=panelRef.current;if(frame===null||panel===null)return;const rect=frame.getBoundingClientRect();panel.style.top=(rect.top+rect.height/2)+`px`;panel.style.right=Math.max(12,window.innerWidth-rect.left)+`px`;const box=lightboxRef.current;if(box!==null){const pr=panel.getBoundingClientRect();box.style.left=pr.left+`px`;box.style.top=pr.top+`px`;box.style.width=pr.width+`px`;box.style.height=pr.height+`px`}};
 (0,react.useLayoutEffect)(()=>{if(!questionsOpen)return;placePanel();const onMove=()=>placePanel();document.addEventListener(`scroll`,onMove,true);window.addEventListener(`resize`,onMove);const tick=setInterval(placePanel,300);return()=>{document.removeEventListener(`scroll`,onMove,true);window.removeEventListener(`resize`,onMove);clearInterval(tick)}},[questionsOpen]);
-const questionRows=(0,react.useMemo)(()=>items.map(item=>{const active=item.turn===activeTurn;const classes=[TurnNavigator_module_css_default.question];if(active)classes.push(TurnNavigator_module_css_default.questionActive);return(0,react_jsx_runtime.jsx)(`button`,{type:`button`,className:classes.join(` `),"data-turn":item.turn,"aria-current":active?`true`:void 0,title:item.prompt||void 0,onPointerEnter:()=>{cancelClose();setPreviewTurn(item.turn)},onClick:()=>{onNavigate(item);cancelClose();setQuestionsOpen(false);setPreviewTurn(null)},children:(0,react_jsx_runtime.jsx)(`span`,{className:TurnNavigator_module_css_default.questionText,children:item.prompt||t(`chat.turnNavigation.turn`,{turn:item.turn})})},item.turn)}),[items,activeTurn,t]);
+const questionRows=(0,react.useMemo)(()=>items.map(item=>{const active=item.turn===activeTurn;const classes=[TurnNavigator_module_css_default.question];if(active)classes.push(TurnNavigator_module_css_default.questionActive);return(0,react_jsx_runtime.jsx)(`button`,{type:`button`,className:classes.join(` `),"data-turn":item.turn,"aria-current":active?`true`:void 0,onPointerEnter:()=>{cancelClose();setPreviewTurn(item.turn)},onClick:()=>{onNavigate(item);cancelClose();setQuestionsOpen(false);setPreviewTurn(null)},children:(0,react_jsx_runtime.jsx)(`span`,{className:TurnNavigator_module_css_default.questionText,children:item.prompt||t(`chat.turnNavigation.turn`,{turn:item.turn})})},item.turn)}),[items,activeTurn,t]);
 if(items.length<2)return null;
 const fadeClasses=[TurnNavigator_module_css_default.scroller];
 if(scrollTop>1)fadeClasses.push(TurnNavigator_module_css_default.fadeTop);
 if(scrollTop<virtualizer.getTotalSize()-viewHeight-1)fadeClasses.push(TurnNavigator_module_css_default.fadeBottom);
-const panel=questionsOpen?(0,react_dom.createPortal)((0,react_jsx_runtime.jsxs)(react.Fragment,{children:[(0,react_jsx_runtime.jsx)(`div`,{ref:panelRef,id:previewId,role:`group`,"aria-label":t(`chat.turnNavigation.label`),className:TurnNavigator_module_css_default.questions,onPointerMove:e=>{const c=cursorRef.current;const g=glowRef.current;const x=e.clientX+`px`;const y=e.clientY+`px`;if(c!==null){c.style.left=x;c.style.top=y;c.style.opacity=`1`}if(g!==null){g.style.left=x;g.style.top=y;g.style.opacity=`1`}},onPointerEnter:e=>{cancelClose();const c=cursorRef.current;const g=glowRef.current;const x=e.clientX+`px`;const y=e.clientY+`px`;if(c!==null){c.style.left=x;c.style.top=y;c.style.opacity=`1`}if(g!==null){g.style.left=x;g.style.top=y;g.style.opacity=`1`}},onPointerLeave:()=>{const c=cursorRef.current;const g=glowRef.current;if(c!==null)c.style.opacity=`0`;if(g!==null)g.style.opacity=`0`;scheduleClose()},onFocus:()=>{cancelClose()},onBlur:e=>{if(inPanel(e.relatedTarget)!==true)scheduleClose()},children:(0,react_jsx_runtime.jsx)(`div`,{ref:questionsRef,className:TurnNavigator_module_css_default.questionsList,onScroll:()=>{const list=questionsRef.current;const rail=scrollerRef.current;if(list===null||rail===null)return;const lMax=list.scrollHeight-list.clientHeight;const rMax=rail.scrollHeight-rail.clientHeight;if(lMax<=0||rMax<=0)return;rail.scrollTop=(list.scrollTop/lMax)*rMax},children:questionRows})}),(0,react_jsx_runtime.jsx)(`div`,{ref:glowRef,className:TurnNavigator_module_css_default.glow}),(0,react_jsx_runtime.jsx)(`div`,{ref:cursorRef,className:TurnNavigator_module_css_default.cursor})]}),document.body):null;
+const panel=questionsOpen?(0,react_dom.createPortal)((0,react_jsx_runtime.jsxs)(react.Fragment,{children:[(0,react_jsx_runtime.jsx)(`div`,{ref:panelRef,id:previewId,role:`group`,"aria-label":t(`chat.turnNavigation.label`),className:TurnNavigator_module_css_default.questions,onPointerMove:e=>{aim(e)},onPointerEnter:e=>{cancelClose();aim(e)},onPointerLeave:()=>{const c=cursorRef.current;const g=glowRef.current;if(c!==null)c.style.opacity=`0`;if(g!==null)g.style.opacity=`0`;scheduleClose()},onFocus:()=>{cancelClose()},onBlur:e=>{if(inPanel(e.relatedTarget)!==true)scheduleClose()},children:(0,react_jsx_runtime.jsx)(`div`,{ref:questionsRef,className:TurnNavigator_module_css_default.questionsList,onScroll:()=>{const list=questionsRef.current;const rail=scrollerRef.current;if(list===null||rail===null)return;const lMax=list.scrollHeight-list.clientHeight;const rMax=rail.scrollHeight-rail.clientHeight;if(lMax<=0||rMax<=0)return;rail.scrollTop=(list.scrollTop/lMax)*rMax},children:questionRows})}),(0,react_jsx_runtime.jsx)(`div`,{ref:lightboxRef,className:TurnNavigator_module_css_default.lightbox,children:(0,react_jsx_runtime.jsx)(`div`,{ref:glowRef,className:TurnNavigator_module_css_default.glow})}),(0,react_jsx_runtime.jsx)(`div`,{ref:cursorRef,className:TurnNavigator_module_css_default.cursor})]}),document.body):null;
 return(0,react_jsx_runtime.jsx)(`div`,{className:TurnNavigator_module_css_default.slot,children:(0,react_jsx_runtime.jsxs)(`nav`,{ref:frameRef,className:TurnNavigator_module_css_default.frame,"aria-label":t(`chat.turnNavigation.label`),onPointerEnter:()=>{cancelClose();setQuestionsOpen(true)},onPointerLeave:()=>{scheduleClose()},onFocus:()=>{cancelClose();setQuestionsOpen(true)},onBlur:e=>{if(e.currentTarget.contains(e.relatedTarget)!==true&&inPanel(e.relatedTarget)!==true)scheduleClose()},children:[(0,react_jsx_runtime.jsx)(`div`,{ref:scrollerRef,className:fadeClasses.join(` `),children:(0,react_jsx_runtime.jsx)(`div`,{ref:virtualizer.containerRef,className:TurnNavigator_module_css_default.marks,children:virtualItems.map(({index,key})=>{const item=items[index];if(item===void 0)return null;return(0,react_jsx_runtime.jsx)(TurnMark,{item,index,active:item.turn===activeTurn,busy:item.turn===busyTurn,previewId:item.turn===previewTurn?previewId:void 0,registerElement:virtualizer.measureElement,onNavigate,onPreview:setPreviewTurn,onFocusChange,t},key)})})}),panel]})})}
 """
 
@@ -83,25 +84,27 @@ return(0,react_jsx_runtime.jsx)(`div`,{className:TurnNavigator_module_css_defaul
 # 28px) and re-shows the rail in narrow columns.
 TQ_RULES = (
     ".SNx2jG_questions,.SNx2jG_questions *{cursor:none !important}"
-    ".SNx2jG_glow{position:fixed;left:0;top:0;width:320px;height:320px;margin:-160px 0 0 -160px;"
-    "border-radius:50%;pointer-events:none;opacity:0;z-index:9000;"
+    ".SNx2jG_lightbox{position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;border-radius:14px;"
+    "pointer-events:none;z-index:8999}"
+    ".SNx2jG_glow{position:absolute;left:0;top:0;width:320px;height:320px;margin:-160px 0 0 -160px;"
+    "border-radius:50%;pointer-events:none;opacity:0;"
     "backdrop-filter:brightness(1.45) saturate(1.2);"
     "-webkit-backdrop-filter:brightness(1.45) saturate(1.2);"
     "background:radial-gradient(circle at center,color-mix(in srgb,var(--dsw-alias-state-business-primary) 10%,transparent) 0%,transparent 68%);"
     "mask-image:radial-gradient(circle at center,#000 0%,rgba(0,0,0,.55) 45%,transparent 72%);"
     "-webkit-mask-image:radial-gradient(circle at center,#000 0%,rgba(0,0,0,.55) 45%,transparent 72%);"
     "transition:opacity .18s ease}"
-    ".SNx2jG_cursor{position:fixed;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;"
-    "border-radius:50%;pointer-events:none;opacity:0;z-index:9002;"
-    "border:1.5px solid color-mix(in srgb,var(--dsw-alias-label-primary) 60%,transparent);"
-    "background:color-mix(in srgb,var(--dsw-alias-state-business-primary) 16%,transparent);"
-    "box-shadow:0 0 18px 2px color-mix(in srgb,var(--dsw-alias-state-business-primary) 45%,transparent);"
-    "transition:opacity .12s ease,width .14s cubic-bezier(.2,.8,.2,1),height .14s cubic-bezier(.2,.8,.2,1),"
-    "margin .14s cubic-bezier(.2,.8,.2,1),background .14s ease}"
-    ".SNx2jG_questions:has(.SNx2jG_question:hover) .SNx2jG_cursor{width:32px;height:32px;margin:-16px 0 0 -16px;"
-    "background:color-mix(in srgb,var(--dsw-alias-state-business-primary) 30%,transparent)}"
-    ".SNx2jG_cursor:after{content:\"\";position:absolute;inset:0;margin:auto;width:6px;height:6px;border-radius:50%;"
-    "background:color-mix(in srgb,var(--dsw-alias-label-primary) 85%,transparent)}"
+    ".SNx2jG_cursor{position:fixed;left:0;top:0;width:28px;height:28px;margin:-8px 0 0 -8px;pointer-events:none;"
+    "opacity:0;z-index:9002;transform-origin:8px 8px;"
+    "transition:opacity .12s ease,transform .14s cubic-bezier(.2,.8,.2,1)}"
+    ".SNx2jG_cursor:before{content:\"\";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;"
+    "border:1.8px solid color-mix(in srgb,var(--dsw-alias-label-primary) 80%,transparent);"
+    "background:color-mix(in srgb,var(--dsw-alias-state-business-primary) 12%,transparent);"
+    "box-shadow:0 0 10px 1px color-mix(in srgb,var(--dsw-alias-state-business-primary) 40%,transparent)}"
+    ".SNx2jG_cursor:after{content:\"\";position:absolute;left:14px;top:14px;width:10px;height:2px;border-radius:2px;"
+    "background:color-mix(in srgb,var(--dsw-alias-label-primary) 80%,transparent);transform:rotate(45deg);"
+    "transform-origin:left center}"
+    ".SNx2jG_questions:has(.SNx2jG_question:hover) .SNx2jG_cursor{transform:scale(1.12)}"
     ".SNx2jG_frame{width:44px !important}"
     ".SNx2jG_mark{left:16px !important}"
     "@container (min-width:300px){.SNx2jG_frame{display:block}}"
@@ -141,7 +144,7 @@ NEW_MAP_TAIL = (
     '"question":`SNx2jG_question`,'
     '"questionActive":`SNx2jG_questionActive`,'
     '"questionFocus":`SNx2jG_questionFocus`,'
-    '"questionText":`SNx2jG_questionText`,"cursor":`SNx2jG_cursor`,"glow":`SNx2jG_glow`};'
+    '"questionText":`SNx2jG_questionText`,"cursor":`SNx2jG_cursor`,"glow":`SNx2jG_glow`,"lightbox":`SNx2jG_lightbox`};'
     f'const TQ_STYLE_ID=`{STYLE_VERSION}`;const TQ_RULES=`{TQ_RULES}`;'
     '(()=>{for(const el of document.querySelectorAll(`style[data-dsh-turn-questions]`))'
     'if(el.getAttribute(`data-dsh-turn-questions`)!==TQ_STYLE_ID)el.remove();'
