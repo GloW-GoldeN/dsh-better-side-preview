@@ -66,7 +66,9 @@ python patch.py
 
 ## 指针交互
 
-鼠标进到面板里，原生指针换成自绘的「准星」：24px 细环 + 中心点，跟随指针；悬停到某一行时放大到 32px 并染上主题蓝（`--dsw-alias-state-business-primary`），带 140ms 缓动。离开面板立刻淡出、原生指针回来。
+鼠标进到面板里，指针变成一支「手电」：一个 320px 的柔光圈跟着指针走，把压着的那片玻璃和被它盖住的文字提亮（`backdrop-filter: brightness(1.45)` + 径向遮罩），同时原生指针换成自绘的细环
+
+细节：：24px 细环 + 中心点，跟随指针；悬停到某一行时放大到 32px 并染上主题蓝（`--dsw-alias-state-business-primary`），带 140ms 缓动。离开面板立刻淡出、原生指针回来。
 
 颜色/尺寸都在 `patch.py` 的 `.SNx2jG_cursor` 那几条规则里；想换成别的造型（比如环里塞个三角/箭头），把 `.SNx2jG_cursor:after` 换成 `background-image: url("data:image/svg+xml,...")` 即可，不用重写逻辑。
 
