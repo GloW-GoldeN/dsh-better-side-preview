@@ -35,7 +35,7 @@ PKG = Path("node_modules/@deepseek-ai/dsh-client-ui-chat/lib/client.js")
 BACKUP_SUFFIX = ".turn-questions.bak"
 
 MARKER = "dsh-turn-questions"
-STYLE_VERSION = "dsh-turn-questions-25"
+STYLE_VERSION = "dsh-turn-questions-26"
 
 # ---------------------------------------------------------------- JS: state
 OLD_STATE = (
@@ -86,7 +86,7 @@ TQ_RULES = (
     ".SNx2jG_questions,.SNx2jG_questions *{cursor:none !important}"
     ".SNx2jG_lightbox{position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;border-radius:14px;"
     "pointer-events:none;z-index:8999}"
-    ".SNx2jG_glow{position:absolute;left:0;top:0;width:320px;height:320px;margin:-160px 0 0 -160px;"
+    ".SNx2jG_glow{position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;"
     "border-radius:50%;pointer-events:none;opacity:0;"
     "backdrop-filter:brightness(1.45) saturate(1.2);"
     "-webkit-backdrop-filter:brightness(1.45) saturate(1.2);"
