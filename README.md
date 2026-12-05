@@ -124,6 +124,15 @@ python patch.py --restore          # 还原本体
 - 开发环境：DSH Desktop `0.2.2-rc.5`（免打包发行版，客户端插件即 `lib/client.js`）
 - 补丁按特征串匹配，官方代码一变就报 `expected 1 occurrence, found N` 并停下——不猜、不写坏文件
 
+## 贡献者
+
+| | 谁 | 做了什么 |
+|---|---|---|
+| 👤 | **[GloW-GoldeN](https://github.com/GloW-GoldeN)** | 需求、真机验证、视觉与手感决策 |
+| 🤖 | **DeepSeek** | 逆向 DSH 前端、写补丁与自愈插件、做宣传片与文档 |
+
+详见 [CONTRIBUTORS.md](CONTRIBUTORS.md)。
+
 ## License
 
 MIT
