@@ -64,6 +64,12 @@ python patch.py
 
 材质：主题菜单色 28%（实际不透明度约 25%） + `backdrop-filter: blur(10px) saturate(140%)`（模糊太强会把背景里仅有的细节抹成纯色，10px 才透得出纹理）+ 1px 描边 + 浮起阴影，颜色全部跟随主题 token。想改透明度就改 `patch.py` 里 `color-mix(… 28%,transparent)` 的百分比。
 
+## 指针交互
+
+鼠标进到面板里，原生指针换成自绘的「准星」：24px 细环 + 中心点，跟随指针；悬停到某一行时放大到 32px 并染上主题蓝（`--dsw-alias-state-business-primary`），带 140ms 缓动。离开面板立刻淡出、原生指针回来。
+
+颜色/尺寸都在 `patch.py` 的 `.SNx2jG_cursor` 那几条规则里；想换成别的造型（比如环里塞个三角/箭头），把 `.SNx2jG_cursor:after` 换成 `background-image: url("data:image/svg+xml,...")` 即可，不用重写逻辑。
+
 ## 为什么必须打补丁，不能做成普通插件
 
 三条硬限制（都在源码里确认过）：

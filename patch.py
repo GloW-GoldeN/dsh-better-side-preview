@@ -35,7 +35,7 @@ PKG = Path("node_modules/@deepseek-ai/dsh-client-ui-chat/lib/client.js")
 BACKUP_SUFFIX = ".turn-questions.bak"
 
 MARKER = "dsh-turn-questions"
-STYLE_VERSION = "dsh-turn-questions-18"
+STYLE_VERSION = "dsh-turn-questions-20"
 
 # ---------------------------------------------------------------- JS: state
 OLD_STATE = (
@@ -47,7 +47,7 @@ NEW_STATE = (
     "const[previewTurn,setPreviewTurn]=(0,react.useState)(null);"
     "const[questionsOpen,setQuestionsOpen]=(0,react.useState)(false);"
     "const questionsRef=(0,react.useRef)(null);"
-    "const panelRef=(0,react.useRef)(null);"
+    "const panelRef=(0,react.useRef)(null);const cursorRef=(0,react.useRef)(null);"
     "const frameRef=(0,react.useRef)(null);"
     "const closeTimerRef=(0,react.useRef)(null);"
     "const[focusedTurn,setFocusedTurn]=(0,react.useState)(null);"
@@ -73,7 +73,7 @@ if(items.length<2)return null;
 const fadeClasses=[TurnNavigator_module_css_default.scroller];
 if(scrollTop>1)fadeClasses.push(TurnNavigator_module_css_default.fadeTop);
 if(scrollTop<virtualizer.getTotalSize()-viewHeight-1)fadeClasses.push(TurnNavigator_module_css_default.fadeBottom);
-const panel=questionsOpen?(0,react_dom.createPortal)((0,react_jsx_runtime.jsx)(`div`,{ref:panelRef,id:previewId,role:`group`,"aria-label":t(`chat.turnNavigation.label`),className:TurnNavigator_module_css_default.questions,onPointerEnter:()=>{cancelClose()},onPointerLeave:()=>{scheduleClose()},onFocus:()=>{cancelClose()},onBlur:e=>{if(inPanel(e.relatedTarget)!==true)scheduleClose()},children:(0,react_jsx_runtime.jsx)(`div`,{ref:questionsRef,className:TurnNavigator_module_css_default.questionsList,onScroll:()=>{const list=questionsRef.current;const rail=scrollerRef.current;if(list===null||rail===null)return;const lMax=list.scrollHeight-list.clientHeight;const rMax=rail.scrollHeight-rail.clientHeight;if(lMax<=0||rMax<=0)return;rail.scrollTop=(list.scrollTop/lMax)*rMax},children:questionRows})}),document.body):null;
+const panel=questionsOpen?(0,react_dom.createPortal)((0,react_jsx_runtime.jsxs)(react.Fragment,{children:[(0,react_jsx_runtime.jsx)(`div`,{ref:panelRef,id:previewId,role:`group`,"aria-label":t(`chat.turnNavigation.label`),className:TurnNavigator_module_css_default.questions,onPointerMove:e=>{const c=cursorRef.current;if(c===null)return;c.style.left=e.clientX+`px`;c.style.top=e.clientY+`px`;c.style.opacity=`1`},onPointerEnter:e=>{cancelClose();const c=cursorRef.current;if(c!==null){c.style.left=e.clientX+`px`;c.style.top=e.clientY+`px`;c.style.opacity=`1`}},onPointerLeave:()=>{const c=cursorRef.current;if(c!==null)c.style.opacity=`0`;scheduleClose()},onFocus:()=>{cancelClose()},onBlur:e=>{if(inPanel(e.relatedTarget)!==true)scheduleClose()},children:(0,react_jsx_runtime.jsx)(`div`,{ref:questionsRef,className:TurnNavigator_module_css_default.questionsList,onScroll:()=>{const list=questionsRef.current;const rail=scrollerRef.current;if(list===null||rail===null)return;const lMax=list.scrollHeight-list.clientHeight;const rMax=rail.scrollHeight-rail.clientHeight;if(lMax<=0||rMax<=0)return;rail.scrollTop=(list.scrollTop/lMax)*rMax},children:questionRows})}),(0,react_jsx_runtime.jsx)(`div`,{ref:cursorRef,className:TurnNavigator_module_css_default.cursor})]}),document.body):null;
 return(0,react_jsx_runtime.jsx)(`div`,{className:TurnNavigator_module_css_default.slot,children:(0,react_jsx_runtime.jsxs)(`nav`,{ref:frameRef,className:TurnNavigator_module_css_default.frame,"aria-label":t(`chat.turnNavigation.label`),onPointerEnter:()=>{cancelClose();setQuestionsOpen(true)},onPointerLeave:()=>{scheduleClose()},onFocus:()=>{cancelClose();setQuestionsOpen(true)},onBlur:e=>{if(e.currentTarget.contains(e.relatedTarget)!==true&&inPanel(e.relatedTarget)!==true)scheduleClose()},children:[(0,react_jsx_runtime.jsx)(`div`,{ref:scrollerRef,className:fadeClasses.join(` `),children:(0,react_jsx_runtime.jsx)(`div`,{ref:virtualizer.containerRef,className:TurnNavigator_module_css_default.marks,children:virtualItems.map(({index,key})=>{const item=items[index];if(item===void 0)return null;return(0,react_jsx_runtime.jsx)(TurnMark,{item,index,active:item.turn===activeTurn,busy:item.turn===busyTurn,previewId:item.turn===previewTurn?previewId:void 0,registerElement:virtualizer.measureElement,onNavigate,onPreview:setPreviewTurn,onFocusChange,t},key)})})}),panel]})})}
 """
 
@@ -82,6 +82,18 @@ return(0,react_jsx_runtime.jsx)(`div`,{className:TurnNavigator_module_css_defaul
 # line each. Also widens the rail's hit box (44px frame, marks in its right
 # 28px) and re-shows the rail in narrow columns.
 TQ_RULES = (
+    ".SNx2jG_questions,.SNx2jG_questions *{cursor:none !important}"
+    ".SNx2jG_cursor{position:fixed;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;"
+    "border-radius:50%;pointer-events:none;opacity:0;z-index:9001;"
+    "border:1.5px solid color-mix(in srgb,var(--dsw-alias-label-primary) 60%,transparent);"
+    "background:color-mix(in srgb,var(--dsw-alias-state-business-primary) 16%,transparent);"
+    "box-shadow:0 0 12px color-mix(in srgb,var(--dsw-alias-state-business-primary) 35%,transparent);"
+    "transition:opacity .12s ease,width .14s cubic-bezier(.2,.8,.2,1),height .14s cubic-bezier(.2,.8,.2,1),"
+    "margin .14s cubic-bezier(.2,.8,.2,1),background .14s ease}"
+    ".SNx2jG_questions:has(.SNx2jG_question:hover) .SNx2jG_cursor{width:32px;height:32px;margin:-16px 0 0 -16px;"
+    "background:color-mix(in srgb,var(--dsw-alias-state-business-primary) 30%,transparent)}"
+    ".SNx2jG_cursor:after{content:\"\";position:absolute;inset:0;margin:auto;width:6px;height:6px;border-radius:50%;"
+    "background:color-mix(in srgb,var(--dsw-alias-label-primary) 85%,transparent)}"
     ".SNx2jG_frame{width:44px !important}"
     ".SNx2jG_mark{left:16px !important}"
     "@container (min-width:300px){.SNx2jG_frame{display:block}}"
@@ -121,7 +133,7 @@ NEW_MAP_TAIL = (
     '"question":`SNx2jG_question`,'
     '"questionActive":`SNx2jG_questionActive`,'
     '"questionFocus":`SNx2jG_questionFocus`,'
-    '"questionText":`SNx2jG_questionText`};'
+    '"questionText":`SNx2jG_questionText`,"cursor":`SNx2jG_cursor`};'
     f'const TQ_STYLE_ID=`{STYLE_VERSION}`;const TQ_RULES=`{TQ_RULES}`;'
     '(()=>{for(const el of document.querySelectorAll(`style[data-dsh-turn-questions]`))'
     'if(el.getAttribute(`data-dsh-turn-questions`)!==TQ_STYLE_ID)el.remove();'
