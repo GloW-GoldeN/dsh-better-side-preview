@@ -35,7 +35,7 @@ PKG = Path("node_modules/@deepseek-ai/dsh-client-ui-chat/lib/client.js")
 BACKUP_SUFFIX = ".turn-questions.bak"
 
 MARKER = "dsh-turn-questions"
-STYLE_VERSION = "dsh-turn-questions-26"
+STYLE_VERSION = "dsh-turn-questions-27"
 
 # ---------------------------------------------------------------- JS: state
 OLD_STATE = (
@@ -86,13 +86,13 @@ TQ_RULES = (
     ".SNx2jG_questions,.SNx2jG_questions *{cursor:none !important}"
     ".SNx2jG_lightbox{position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;border-radius:14px;"
     "pointer-events:none;z-index:8999}"
-    ".SNx2jG_glow{position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;"
+    ".SNx2jG_glow{position:absolute;left:0;top:0;width:240px;height:240px;margin:-120px 0 0 -120px;"
     "border-radius:50%;pointer-events:none;opacity:0;"
     "backdrop-filter:brightness(1.45) saturate(1.2);"
     "-webkit-backdrop-filter:brightness(1.45) saturate(1.2);"
-    "background:radial-gradient(circle at center,color-mix(in srgb,var(--dsw-alias-state-business-primary) 10%,transparent) 0%,transparent 68%);"
-    "mask-image:radial-gradient(circle at center,#000 0%,rgba(0,0,0,.55) 45%,transparent 72%);"
-    "-webkit-mask-image:radial-gradient(circle at center,#000 0%,rgba(0,0,0,.55) 45%,transparent 72%);"
+    "background:radial-gradient(circle at center,color-mix(in srgb,var(--dsw-alias-state-business-primary) 9%,transparent) 0%,color-mix(in srgb,var(--dsw-alias-state-business-primary) 5%,transparent) 35%,transparent 78%);"
+    "mask-image:radial-gradient(circle at center,rgba(0,0,0,.92) 0%,rgba(0,0,0,.72) 22%,rgba(0,0,0,.46) 42%,rgba(0,0,0,.24) 60%,rgba(0,0,0,.08) 76%,transparent 92%);"
+    "-webkit-mask-image:radial-gradient(circle at center,rgba(0,0,0,.92) 0%,rgba(0,0,0,.72) 22%,rgba(0,0,0,.46) 42%,rgba(0,0,0,.24) 60%,rgba(0,0,0,.08) 76%,transparent 92%);"
     "transition:opacity .18s ease}"
     ".SNx2jG_cursor{position:fixed;left:0;top:0;width:28px;height:28px;margin:-8px 0 0 -8px;pointer-events:none;"
     "opacity:0;z-index:9002;transform-origin:8px 8px;"
