@@ -29,7 +29,7 @@ DSH（DeepSeek Harness）对话右侧有一列轮次刻度，鼠标悬停只会�
 把下面这段原样发给任何一个能执行命令的 AI（DSH、Claude Code、Codex 都行）：
 
 ```text
-帮我装这个 DSH 插件：https://github.com/GPIO-PullUpTo-THEBEST/dsh-better-side-preview
+帮我装这个 DSH 插件：https://github.com/GloW-GoldeN/dsh-better-side-preview
 按仓库里的 INSTALL.md 做，装完把 --check 的结果发我。
 ```
 
@@ -38,7 +38,7 @@ AI 会按 `INSTALL.md` 走完：定位安装目录 → 打补丁 → 挂进 prof
 ### 方式 B：手动三步
 
 ```powershell
-git clone https://github.com/GPIO-PullUpTo-THEBEST/dsh-better-side-preview
+git clone https://github.com/GloW-GoldeN/dsh-better-side-preview
 cd dsh-better-side-preview
 
 # 1. 打补丁（--check 先看状态，--restore 可还原）
