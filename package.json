@@ -1,0 +1,43 @@
+{
+  "name": "dsh-turn-questions",
+  "version": "1.0.0",
+  "description": "DSH 轮次导轨问题清单：一屏十条、只显示你的提问、可搜索，自带升级自愈。",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./rules.json": "./rules.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "index.js",
+    "rules.json",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "patch.py",
+    "install_profile.py",
+    "docs/preview-2.png"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "bundle",
+    "sidebar",
+    "history"
+  ],
+  "homepage": "https://github.com/GloW-GoldeN/dsh-better-side-preview",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GloW-GoldeN/dsh-better-side-preview.git"
+  },
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
