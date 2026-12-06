@@ -16,7 +16,7 @@ DSH（DeepSeek Harness）对话右侧有一列轮次刻度，鼠标悬停只会�
 |---|---|---|
 | 显示量 | 一次只显示一个轮次 | 一屏 **10 条**，更早的滚轮往上翻 |
 | 内容 | 1 行问题 + 3 行模型回复 | **只显示用户提问**，每条一行（悬停看全文） |
-| 尺寸 | 300 × 100px 卡片 | **460 × 400px** 面板 |
+| 尺寸 | 300 × 100px 卡片 | **460 × 435px** 面板（高度固定） |
 | 字号 | 13px | **15px / 22px**，行高固定 36px |
 | 当前轮 | 无标记 | 左侧主题色竖条 + 高亮底 |
 | 超长会话 | 769 根刻度挤在 420px 里，翻起来没参照 | 列表与刻度梯**按比例联动**，滑块位置一致；769 轮不卡 |
@@ -24,35 +24,34 @@ DSH（DeepSeek Harness）对话右侧有一列轮次刻度，鼠标悬停只会�
 
 ## 安装
 
-### 方式 A：把链接丢给 AI（推荐）
-
-把下面这段原样发给任何一个能执行命令的 AI（DSH、Claude Code、Codex 都行）：
+### 方式 A：把链接丢给 AI（推荐，零点击）
 
 ```text
 帮我装这个 DSH 插件：https://github.com/GloW-GoldeN/dsh-better-side-preview
-按仓库里的 INSTALL.md 做，装完把 --check 的结果发我。
+用 plugin_manager install_bundle github:GloW-GoldeN/dsh-better-side-preview 装，装完重启 DSH。
 ```
 
-AI 会按 `INSTALL.md` 走完：定位安装目录 → 打补丁 → 挂进 profile → 报告结果。
+它走的就是插件市场那条通路：pnpm 直接从仓库拉包，写进 profile 依赖 + `dsh.profile.bundles`，**不需要 python、不需要下载脚本、不需要点任何确认**。装完重启一次 DSH 生效（host 侧条目要重启才会加载）。
 
-### 方式 B：手动三步
+### 方式 B：命令行装
 
 ```powershell
-git clone https://github.com/GloW-GoldeN/dsh-better-side-preview
-cd dsh-better-side-preview
-
-# 1. 打补丁（--check 先看状态，--restore 可还原）
-python patch.py
-
-# 2. 把 plugin/ 挂进 DSH profile（见 INSTALL.md 第 3 步，三条命令）
-# 3. 重启 DSH
+dsh plugin --profile desktop add github:GloW-GoldeN/dsh-better-side-preview
+# 再把 dsh-turn-questions 加进 profile package.json 的 dsh.profile.bundles
+# （用 plugin_manager install_bundle 会自动补这一步）
 ```
 
-打完不用重启就生效（客户端热重载）；挂插件那步需要重启一次。
+以后升级：`plugin_manager` 里 remove 再 install，或 `dsh plugin --profile desktop update`。
 
-### 方式 C：只要补丁，不要自动维护
+### 方式 C：只要补丁，不装插件
 
-只跑 `python patch.py` 就行。**代价**：DSH 每次升级会覆盖 `resources/app`，补丁随之消失，升级后要手动再跑一次。
+```powershell
+python patch.py            # 加 --check 看状态，--restore 还原
+```
+
+补丁本身客户端热重载，不重启也能看到效果；插件负责的是 **DSH 升级后自动重打**（`index.js` 与 `patch.py` 用的是同一份 `rules.json`，输出逐字节一致）。
+
+> 权限：DSH 装在 `Program Files` 下时，插件要写 `resources/app`，需要以管理员身份启动一次；装在用户目录（如 `E:\dsh`）则无感。
 
 ## 面板材质：真·毛玻璃
 
@@ -74,7 +73,7 @@ DSH 的 “turn” 不完全等于“你发的一条消息”：工具续跑、�
 
 - 输入框聚焦或里面有字时，面板不会因为指针离开而关闭（否则打字打到一半就没了）
 - `Enter` 直接跳到第一条命中，`Esc` 清空并退出输入
-- 一屏仍是十条（面板 448px = 32px 输入框 + 10×39 行）
+- 一屏仍是十条（面板 435px = 32px 输入框 + 10×39 行 + 内边距，结果少也不会变矮）
 
 ## 指针交互
 
