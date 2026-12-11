@@ -61,7 +61,7 @@ python patch.py            # 加 --check 看状态，--restore 还原
 
 实测（同一位置，面板开/关两张截图的局部高频能量）：`7.26 → 0.05`，细节被抹掉 99%，即 blur 生效。
 
-材质：主题菜单色 28%（实际不透明度约 25%） + `backdrop-filter: blur(10px) saturate(140%)`（模糊太强会把背景里仅有的细节抹成纯色，10px 才透得出纹理）+ 1px 描边 + 浮起阴影，颜色全部跟随主题 token。想改透明度就改 `patch.py` 里 `color-mix(… 28%,transparent)` 的百分比。
+材质：主题菜单色 28%（实际不透明度约 25%） + `backdrop-filter: blur(10px) saturate(140%)`（模糊太强会把背景里仅有的细节抹成纯色，10px 才透得出纹理）+ 1px 描边 + 浮起阴影，颜色全部跟随主题 token。想改透明度就改 `rules.json` 里 `color-mix(… 28%,transparent)` 的百分比。
 
 ## 只列你真正问过的话
 
@@ -91,7 +91,7 @@ DSH 的 “turn” 不完全等于“你发的一条消息”：工具续跑、�
 
 细节：：24px 细环 + 中心点，跟随指针；悬停到某一行时放大到 32px 并染上主题蓝（`--dsw-alias-state-business-primary`），带 140ms 缓动。离开面板立刻淡出、原生指针回来。
 
-颜色/尺寸都在 `patch.py` 的 `.SNx2jG_cursor` 那几条规则里；想换成别的造型（比如环里塞个三角/箭头），把 `.SNx2jG_cursor:after` 换成 `background-image: url("data:image/svg+xml,...")` 即可，不用重写逻辑。
+颜色/尺寸都在 `rules.json` 里注入的那段 CSS（`.SNx2jG_cursor`）里；想换成别的造型（比如环里塞个三角/箭头），把 `.SNx2jG_cursor:after` 换成 `background-image: url("data:image/svg+xml,...")` 即可，不用重写逻辑。
 
 ## 为什么必须打补丁，不能做成普通插件
 
@@ -106,12 +106,12 @@ DSH 的 “turn” 不完全等于“你发的一条消息”：工具续跑、�
 ## 踩过的三个坑（改配置的人会用到）
 
 1. **flex 会把行压扁**：行列表是 `flex-direction: column`，769 行时按钮默认 `flex-shrink:1`，被压成 14px 高、文字糊成一团——看起来就像"改了没生效"。行必须 `flex:0 0 auto` + 固定行高。
-2. **bundle 自带的 CSS 模块只在页面加载时注入一次**，改那段样式字符串，热重载后不会更新。所以面板样式由脚本自己插一个带版本号的 `<style data-dsh-turn-questions="…">`，**改样式必须同时把 `patch.py` 里的 `STYLE_VERSION` 加一**。
+2. **bundle 自带的 CSS 模块只在页面加载时注入一次**，改那段样式字符串，热重载后不会更新。所以面板样式由脚本自己插一个带版本号的 `<style data-dsh-turn-questions="…">`，**改样式必须同时把 `rules.json` 里的 `styletag` 加一**。
 3. **两个滚动容器**：列表（39px/行）和刻度梯（10px/根）各自滚各自的，一个滑一格另一个跳十格。现在列表滚动时按比例把刻度梯带走。
 
 ## 改尺寸 / 条数
 
-都在 `patch.py` 顶部的 `TQ_RULES` 里：
+都在 `rules.json` → `map.new` 里注入的那段样式表里：
 
 | 想要 | 改哪里 |
 |---|---|
@@ -119,7 +119,7 @@ DSH 的 “turn” 不完全等于“你发的一条消息”：工具续跑、�
 | 更宽 | `width:min(460px,…)` |
 | 字号 | `font:15px/22px`（行高同步改 `height:36px`） |
 
-改完**加一版 `STYLE_VERSION`**，然后 `python patch.py --restore` 再 `python patch.py`。
+改完把 `rules.json` 的 `styletag` 加一版，然后 `python patch.py --restore` 再 `python patch.py`（和插件输出逐字节一致）。
 
 ## 卸载
 
