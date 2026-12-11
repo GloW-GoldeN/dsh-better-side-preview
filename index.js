@@ -39,6 +39,39 @@ function once(text, old, next, what) {
   return text.split(old).join(next)
 }
 
+
+/** 额外目标文件（例如 host 侧的 turnOutline 投影）：同一条规则里按 edits 逐条替换。 */
+function applyExtra(target, rules, log) {
+  for (const extra of rules.extra ?? []) {
+    const file = join(target, extra.file)
+    let text
+    try {
+      text = readFileSync(file, 'utf8')
+    } catch (error) {
+      log.warn?.(`turn-questions: 读不到 ${extra.file}（${error.message}），跳过`)
+      continue
+    }
+    if (extra.marker && text.includes(extra.marker)) continue
+    const backup = file + BACKUP_SUFFIX
+    let base = text
+    if (text.includes('turn-questions') && existsSync(backup)) base = readFileSync(backup, 'utf8')
+    let out = base
+    try {
+      for (const edit of extra.edits) out = once(out, edit.old, edit.new, extra.file)
+    } catch (error) {
+      log.warn?.(`turn-questions: ${error.message}`)
+      continue
+    }
+    try {
+      if (!existsSync(backup)) copyFileSync(file, backup)
+      writeFileSync(file, out, 'utf8')
+      log.info?.(`turn-questions: 已打补丁 ${file}`)
+    } catch (error) {
+      log.warn?.(`turn-questions: 写 ${extra.file} 失败（${error.message}）`)
+    }
+  }
+}
+
 /** 按 rules.json 把官方 bundle 改成本插件的样子。 */
 function applyRules(text, rules) {
   let out = once(text, rules.state.old, rules.state.new, '状态声明')
@@ -75,6 +108,9 @@ export function apply(ctx) {
     return
   }
 
+  // 额外目标（host 侧投影）先处理：客户端已是最新补丁时也要保证它们到位
+  applyExtra(root, rules, log)
+
   let text
   try {
     text = readFileSync(target, 'utf8')
@@ -110,4 +146,5 @@ export function apply(ctx) {
   } catch (error) {
     log.warn?.(`turn-questions: 写文件失败（${error.message}）——DSH 装在 Program Files 下时需要以管理员身份运行一次`)
   }
+
 }
