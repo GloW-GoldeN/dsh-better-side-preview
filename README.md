@@ -1,5 +1,12 @@
 # dsh-better-side-preview
 
+> **0.3.x 更新**：DSH 把轮次导轨挪到了左侧并打包进 `app.asar`，旧的 bundle 补丁在 0.3.x 上不再适用。
+> 这个包里现在是一个**真正的客户端插件**（`lib/client.js`，走官方 slot），在左侧导轨旁重建了提问清单：
+> 一屏十条固定高度、只显示用户提问、顶部搜索框、玻璃底、指针方向光、放大镜指针（搜索框内 I 形）。
+> 数据来自 Chat 快照 `navigation.items()` 与 `turnOutline` 投影，跳转通过驱动官方导轨完成（含未加载轮次的分页）。
+> 安装不变：`plugin_manager install_bundle github:GloW-GoldeN/dsh-better-side-preview`，装完重启 DSH。
+> 旧版补丁保留在 `patch.py` / `rules.json`，仅适用于 0.2.x 未打包版本。
+
 **比官方更适合超长对话寻找历史记录。**
 
 DSH（DeepSeek Harness）对话右侧有一列轮次刻度，鼠标悬停只会弹一张卡片：**一轮的问题 + 三行模型回复**。几百轮之后想往上翻某一句自己说过的话，基本只能靠滚轮一路刷。

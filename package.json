@@ -1,14 +1,16 @@
 {
   "name": "dsh-turn-questions",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "DSH 轮次导轨问题清单：一屏十条、只显示你的提问、可搜索，自带升级自愈。",
   "type": "module",
+  "main": "./index.js",
   "exports": {
     ".": "./index.js",
-    "./rules.json": "./rules.json",
-    "./cordis.patch.yml": "./cordis.patch.yml"
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
   },
   "files": [
+    "lib/client.js",
     "index.js",
     "rules.json",
     "cordis.patch.yml",
@@ -35,6 +37,10 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
     }
   },
   "engines": {
