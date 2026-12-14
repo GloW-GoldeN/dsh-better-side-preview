@@ -18,7 +18,9 @@
     "LICENSE",
     "patch.py",
     "install_profile.py",
-    "docs/preview-2.png"
+    "docs/preview-2.png",
+    "docs/preview-3.png",
+    "INSTALL.md"
   ],
   "keywords": [
     "dsh",
