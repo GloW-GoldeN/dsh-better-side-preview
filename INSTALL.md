@@ -1,26 +1,34 @@
 # 安装
 
-一条命令，跟插件市场同一条通路（pnpm 直接拉仓库）：
+## 推荐：一条命令
 
 ```text
 plugin_manager install_bundle github:GloW-GoldeN/dsh-better-side-preview
 ```
 
-或者把这句话丢给 AI：
+或者把下面这句丢给 AI：
 
 ```text
 帮我装这个 DSH 插件：https://github.com/GloW-GoldeN/dsh-better-side-preview
 用 plugin_manager install_bundle github:GloW-GoldeN/dsh-better-side-preview 装，装完重启 DSH。
 ```
 
-装完**重启一次 DSH**（host 侧的 bundle 条目需要重启加载）。补丁由插件在每次启动时自动检查/重打，DSH 升级后不会丢。
+装完**重启一次 DSH**（插件条目在启动时加载）。不需要 python、不需要脚本、不需要点确认。
 
-不需要 python、不需要下载脚本、不需要点确认。
+## 离线：下载 Release 包
 
-## 只想打补丁（不装插件）
+从 Release 页下载 `dsh-turn-questions-2.0.0.tgz`，然后：
+
+```text
+plugin_manager install_bundle file:<tgz 或解压目录的绝对路径>
+```
+
+## 旧版 0.2.x（未打包版）
 
 ```powershell
+git clone https://github.com/GloW-GoldeN/dsh-better-side-preview
+cd dsh-better-side-preview
 python patch.py            # --check 看状态，--restore 还原
 ```
 
-代价：DSH 每次升级覆盖 `resources/app` 后要手动再跑一次。
+0.3.x 的 DSH 已把文件打包进 app.asar，请使用上面的插件方式。
