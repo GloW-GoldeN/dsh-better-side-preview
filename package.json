@@ -20,7 +20,8 @@
     "install_profile.py",
     "docs/preview-2.png",
     "docs/preview-3.png",
-    "INSTALL.md"
+    "INSTALL.md",
+    "docs/DESIGN.md"
   ],
   "keywords": [
     "dsh",
