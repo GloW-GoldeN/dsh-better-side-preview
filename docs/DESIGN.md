@@ -79,7 +79,16 @@ DSH 启动
   `left = navRect.right + 10`，夹到 `max(12, innerWidth-460-12)`（窄窗口贴右）；open 时监听 `resize`、`scroll`（capture）+ 400ms 轮询重算。
 - **样式**（全部通过注入的 `<style>`，类名前缀 `tq2-`，颜色全部取 DSH 主题变量 `--dsw-alias-*` / `--dsw-font-family`）：
   - 面板：`position:fixed; z-index:9000; width:min(460px,100vw-120px); height:min(100vh-180px,435px)`；
-    `background: color-mix(in srgb, var(--dsw-specific-menu,#303136a3) 28%, transparent)` + `backdrop-filter: blur(10px) saturate(140%) brightness(1.06)` + 边框/阴影。
+    iOS 式重毛玻璃（v2.1）：`background: 顶部 6% 高光渐变 + color-mix(menu 84%)` + `backdrop-filter: blur(28px) saturate(180%)`，
+    1px 发丝边框（`label-primary` 11%，深浅主题都适用）+ 内顶高光 + 双层投影，圆角 16px。
+  - 动画：打开 `tq2-in`（0.28s，从左侧轻微缩放滑入），关闭 `data-state=closed` 播 `tq2-out`（0.15s）后才卸载（`mounted` 状态）。
+  - 搜索栏：iOS 填充式，左侧放大镜图标，右侧显示条数（`n 条` / `命中 / 总数`）和清空按钮。
+  - 列表：一块 `.tq2-pill` 选中条按 `sel` 滑动（`translateY(sel×39px)`，弹簧曲线）；鼠标悬停或 ↑↓ 改 `sel`，Enter 跳选中项；
+    命中词用 `<mark class=tq2-hit>` 高亮；行右侧 `#序号`；只有能继续滚动的一侧做边缘淡出（`data-fade`）。
+  - 当前轮 / 生成中：`readRailState()` 读导轨刻度的 `aria-current` / `aria-busy`（当前轮读不到时按正文 `[data-chat-turn]` 可见位置估算），
+    当前轮行首亮点、生成中的轮行首点呼吸；打开面板时自动选中当前轮并滚到列表中间。
+  - 跳转后 `flashTurn()` 等目标 `[data-chat-turn]` 停稳，给它加 `data-tq-flash` 闪一下（1.6s）。
+  - `prefers-reduced-motion` 下关闭所有动画。
   - 435 的构成：`padding 5×2 + 搜索框 32 + 下边距 6 + 10 行 ×36 + 9 个 gap ×3 = 435`（列表 `flex:1; overflow-y:auto`）。
   - 行：`height:36px; padding:7px 10px; font:15px/22px; white-space:nowrap; text-overflow:ellipsis`。
 - **方向光**：一个和面板同 rect、`overflow:hidden` 的 `.tq2-lightbox`（z 9001），内含
@@ -125,7 +134,7 @@ function jump(sessionId, turn) {
 ## 9. 已知限制 / 后续可做
 
 1. **窗口太窄时官方会隐藏导轨**（容器宽度 < 300px 或正文可用宽度 ≤ 900px），此时没有触发点，本面板也不会出现（`Ctrl+F` 同理，因为它也需要找到导轨 nav）。
-2. 这一版没有做「当前轮高亮」（0.2.x 版有，可直接沿用 activeTurn 信息源，但 0.3.x 里活动轮的判定在 ChatView 内部，需要另找或读 DOM `[data-chat-turn]` 的可见位置）。
+2. 「当前轮高亮」v2.1 已做：读导轨刻度 `aria-current`，读不到时按 `[data-chat-turn]` 可见位置估算（估算线取正文区域 30% 高度处，可能与官方判定差一轮）。
 3. 跳转依赖官方导轨 DOM 结构与 10px 间距常量，官方改版时需要同步调整（尤其是 `button[data-index]` 与 `TURN_SPACING_PX`）。
 4. 刷新/重载页面时，旧模块挂在 `window` 上的监听器不一定会随 HMR 卸载（我们在 `apply` 的 disposer 里只清理了本插件的 slot 和定时器）；彻底干净需要重启 DSH。
 5. 会话面板/右侧栏的「end reserve」会让正文列在左侧栏展开时略左偏 —— 这是 DSH 0.3.0-rc.2 官方布局行为，与插件无关。
